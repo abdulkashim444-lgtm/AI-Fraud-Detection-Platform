@@ -2,9 +2,9 @@
 
 ## 🧠 AI-Powered Fraud Detection, Risk Intelligence & Financial Security Platform
 
-AI Fraud Detection Platform is a next-generation fraud prevention and financial security platform designed to detect, analyze, and prevent fraudulent activities in real time. By combining Artificial Intelligence, Machine Learning, Behavioral Analytics, Explainable AI (XAI), SHAP-based model interpretability, and interactive analytics, the platform enables organizations to identify suspicious transactions, assess financial risks, and make transparent, data-driven security decisions.
+AI Fraud Detection Platform is a next-generation fraud prevention and financial security platform designed to detect, analyze, and prevent fraudulent activities in real time. By combining **Artificial Intelligence, Machine Learning, Behavioral Analytics, Explainable AI (XAI), SHAP-based model interpretability, and interactive analytics**, the platform enables organizations to identify suspicious transactions, assess financial risks, and make transparent, data-driven security decisions.
 
-Inspired by enterprise fraud prevention platforms used by leading fintech companies, banks, payment providers, and cybersecurity organizations, AI Fraud Detection Platform delivers intelligent fraud detection, behavioral monitoring, real-time risk scoring, explainable AI insights, and scalable security architecture for modern digital businesses.
+Inspired by enterprise fraud prevention platforms such as **Feedzai, FICO Falcon, SAS Fraud Management, IBM Safer Payments, and Stripe Radar**, AI Fraud Detection Platform delivers intelligent fraud detection, behavioral monitoring, real-time risk scoring, explainable AI insights, and scalable security architecture for modern financial institutions, fintech companies, banks, and digital businesses.
 
 ---
 
@@ -15,11 +15,11 @@ Inspired by enterprise fraud prevention platforms used by leading fintech compan
 * Real-Time Fraud Detection
 * AI Risk Scoring
 * Behavioral Pattern Analysis
-* Transaction Monitoring
+* Suspicious Transaction Detection
 * Fraud Investigation Tools
-* Suspicious Activity Detection
-* Entity Relationship Mapping
 * Live Fraud Alerts
+* Entity Relationship Mapping
+* Transaction Monitoring
 
 ---
 
@@ -30,17 +30,17 @@ Inspired by enterprise fraud prevention platforms used by leading fintech compan
 * Machine Learning Models
 * Explainable AI (XAI)
 * SHAP Model Interpretability
-* Predictive Risk Analysis
 * Behavioral Analytics
+* Predictive Risk Analysis
 * Pattern Recognition
 * Intelligent Decision Support
 * Risk Classification
 
 ### Security Intelligence
 
-* Fraud Investigation Dashboard
+* Interactive Analytics Dashboard
+* Fraud Investigation Panel
 * Real-Time Monitoring
-* Interactive Analytics
 * Data Visualization
 * Compliance Reporting
 * Threat Intelligence
@@ -51,18 +51,18 @@ Inspired by enterprise fraud prevention platforms used by leading fintech compan
 
 ## 🔒 Enterprise Security
 
-* Secure Authentication
-* JWT Authorization
+* JWT Authentication
 * Role-Based Access Control (RBAC)
+* Secure Authorization
 * Data Encryption
 * Audit Logging
-* Secure API Access
-* Enterprise Compliance
+* Secure REST APIs
+* Compliance Monitoring
 * Cloud-Ready Security
 
 ---
 
-## 🚀 Technology Stack
+# 🚀 Technology Stack
 
 ### Frontend
 
@@ -74,14 +74,17 @@ Inspired by enterprise fraud prevention platforms used by leading fintech compan
 
 * Node.js
 * Express.js
+
+### Database
+
 * PostgreSQL
 
 ### AI Features
 
 * Machine Learning
-* Behavioral Analytics
 * Explainable AI (XAI)
 * SHAP
+* Behavioral Analytics
 * Gemini AI
 
 ### DevOps
@@ -100,12 +103,16 @@ Inspired by enterprise fraud prevention platforms used by leading fintech compan
 * 🔒 Enterprise Security & RBAC
 * ⚡ Real-Time Fraud Monitoring
 * ☁️ Cloud-Ready Architecture
+* 🚀 Enterprise-Grade Financial Security
 
 ---
 
 ## 🌟 Vision
 
-AI Fraud Detection Platform aims to redefine fraud prevention by combining artificial intelligence, behavioral analytics, explainable machine learning, and modern cloud-native technologies into a secure, scalable, and production-ready financial security platform. It empowers organizations to detect fraud faster, reduce financial losses, strengthen compliance, and make intelligent, data-driven security decisions with confidence.
-Wedsite : https://celadon-pithivier-74500c.netlify.app/
+AI Fraud Detection Platform redefines modern fraud prevention by combining artificial intelligence, behavioral analytics, explainable machine learning, and cloud-native architecture into a secure, scalable, and production-ready financial security ecosystem. Built for fintech companies, banks, e-commerce platforms, and enterprises, it empowers organizations to detect fraud faster, minimize financial losses, strengthen compliance, and make intelligent, data-driven security decisions with confidence.
 
+---
 
+## 🌐 Live Demo
+
+**Website:** https://celadon-pithivier-74500c.netlify.app/
