@@ -7,6 +7,8 @@ AI Fraud Detection Platform is a next-generation fraud prevention and financial 
 Inspired by enterprise fraud prevention platforms such as **Feedzai, FICO Falcon, SAS Fraud Management, IBM Safer Payments, and Stripe Radar**, AI Fraud Detection Platform delivers intelligent fraud detection, behavioral monitoring, real-time risk scoring, explainable AI insights, and scalable security architecture for modern financial institutions, fintech companies, banks, and digital businesses.
 
 ---
+<img width="1896" height="923" alt="Image" src="https://github.com/user-attachments/assets/4218122e-8fa2-414e-bee0-21bf79e5cba8" />
+
 
 # ✨ Features
 
