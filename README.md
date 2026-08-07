@@ -115,6 +115,6 @@ AI Fraud Detection Platform redefines modern fraud prevention by combining artif
 
 ---
 
-## 🌐 Live Demo
+## Check out : 
 
-**Website:** https://celadon-pithivier-74500c.netlify.app/
+  https://celadon-pithivier-74500c.netlify.app/
