@@ -1,120 +1,121 @@
-# 🚨 AI Fraud Detection Platform
+# AI Fraud Detection Platform
 
-## 🧠 AI-Powered Fraud Detection, Risk Intelligence & Financial Security Platform
+> **Status: incomplete learning prototype — simulated data only.**
+> This is not a production fraud system, it has not been trained or evaluated
+> on real transaction data, and it should not be used to make real payment or
+> security decisions. The frontend source is also missing from this repository
+> (see "Current state" below), so the app does not run as committed.
 
-AI Fraud Detection Platform is a next-generation fraud prevention and financial security platform designed to detect, analyze, and prevent fraudulent activities in real time. By combining **Artificial Intelligence, Machine Learning, Behavioral Analytics, Explainable AI (XAI), SHAP-based model interpretability, and interactive analytics**, the platform enables organizations to identify suspicious transactions, assess financial risks, and make transparent, data-driven security decisions.
+A small full-stack exercise that simulates what a fraud-monitoring dashboard
+backend might look like: randomly generated transactions are scored by a
+hand-written rule set, flagged transactions become alerts and investigation
+cases, and an optional Gemini-powered chat endpoint can explain a simulated
+case in natural language.
 
-Inspired by enterprise fraud prevention platforms such as **Feedzai, FICO Falcon, SAS Fraud Management, IBM Safer Payments, and Stripe Radar**, AI Fraud Detection Platform delivers intelligent fraud detection, behavioral monitoring, real-time risk scoring, explainable AI insights, and scalable security architecture for modern financial institutions, fintech companies, banks, and digital businesses.
+## Current state (important)
 
----
-<img width="1896" height="923" alt="Image" src="https://github.com/user-attachments/assets/4218122e-8fa2-414e-bee0-21bf79e5cba8" />
+- There is **no `src/` directory** in this repo, but `index.html` loads
+  `/src/main.tsx` and `server.ts` imports `./src/types.js`. Until that frontend
+  code is restored, `npm run dev` / `npm run build` will fail. What is actually
+  committed is the Express backend (`server.ts`), `index.html`, config files,
+  and a seeded state file (`db_state.json`).
+- All transactions, alerts, cases, and audit logs are **synthetic**, generated
+  with `Math.random()` in `server.ts` (60 seeded transactions on first run if
+  `db_state.json` is absent) and persisted to the local JSON file
+  `db_state.json`. There is no database.
+- There is **no machine-learning model** in this codebase: no ML libraries, no
+  training code, no dataset, and no evaluation. The "model performance" figures
+  the API returns for XGBoost / Random Forest / LightGBM / Isolation Forest /
+  autoencoder / LSTM are **hardcoded constants** in `server.ts`
+  (`MODEL_PERFORMANCE_METRICS`), not measured results, and switching the
+  "active model" only changes a stored name — scoring never changes.
+- The per-transaction "SHAP values" are likewise **hand-written formulas with
+  a random component**, not output from the SHAP library or any trained model.
+  The "anomaly score" is just the rule-based risk score divided by 100.
 
+## What the code actually implements
 
-# ✨ Features
+Backend (`server.ts`, Express + TypeScript):
 
-## 🚨 Intelligent Fraud Detection
+- **Simulated transaction generator** — random amounts, merchants, countries,
+  devices, IPs, and behavioural features (failed logins, geo distance, device
+  risk, velocity, etc.). Roughly 12% of generated transactions are made to
+  look fraudulent.
+- **Rule-based risk scoring** — a fixed set of additive rules (suspicious IP
+  +25, failed logins +20, large geo jump +25, risky device +15, ZIP mismatch
+  +15, bot-like hover time +10, large amount +10), capped at 99, with a
+  templated explanation string. Scores ≥ 75 are rejected, ≥ 50 flagged.
+- **REST API** over the JSON state file:
+  - `GET /api/health`
+  - `GET /api/dashboard/metrics`
+  - `GET /api/transactions`, `POST /api/transactions/stream-trigger`
+    (generates one new simulated transaction; may create an alert/case)
+  - `GET /api/alerts`, `PUT /api/alerts/:id`
+  - `GET /api/cases`, `POST /api/cases`, `PUT /api/cases/:id`
+  - `GET /api/graph` (entity graph built from the simulated transactions)
+  - `GET /api/models/performance` (hardcoded constants, see above),
+    `POST /api/models/select` (stores a model name only)
+  - `GET /api/audit-logs` (seeded/simulated entries)
+  - `POST /api/copilot/chat`, `POST /api/copilot/explain`
+- **Optional Gemini copilot** — if `GEMINI_API_KEY` is set, the copilot
+  endpoints call Gemini (`gemini-3.5-flash` via `@google/genai`) to discuss a
+  simulated case/transaction. Without a key (or on API error) they return a
+  canned, template-based "expert fallback" response. The LLM only explains
+  the simulated data; it does not detect fraud.
+- Alert "channels" (Slack/SMS/Email) are recorded as strings in the state
+  file only — nothing is actually sent. There is no Kafka, despite a seeded
+  case note mentioning one; that note is fictional sample content.
 
-* Real-Time Fraud Detection
-* AI Risk Scoring
-* Behavioral Pattern Analysis
-* Suspicious Transaction Detection
-* Fraud Investigation Tools
-* Live Fraud Alerts
-* Entity Relationship Mapping
-* Transaction Monitoring
+Frontend dependencies (React 19, Vite, Tailwind CSS 4, Recharts, lucide-react,
+motion) are declared in `package.json`, but as noted above the frontend
+source itself is not in this repository.
 
----
+## Tech stack (as committed)
 
-## 🤖 AI Intelligence Engine
+- Node.js + Express 4 + TypeScript (`tsx` for dev, `esbuild` for the server
+  bundle), Vite 6
+- React 19 / Tailwind CSS 4 / Recharts — dependencies only; source missing
+- `@google/genai` for the optional Gemini copilot
+- Persistence: local `db_state.json` file (no PostgreSQL or other database)
+- No Docker, no CI, no authentication/authorization (no JWT, no RBAC), no
+  encryption layer, and no tests in this repo
 
-### Machine Learning & Analytics
+## Running it
 
-* Machine Learning Models
-* Explainable AI (XAI)
-* SHAP Model Interpretability
-* Behavioral Analytics
-* Predictive Risk Analysis
-* Pattern Recognition
-* Intelligent Decision Support
-* Risk Classification
+These are the scripts defined in `package.json`. Note the missing-frontend
+warning above: as committed, the dev/build commands will fail on the absent
+`src/` files, so treat this as the intended workflow once that code is
+restored.
 
-### Security Intelligence
+```bash
+npm install
+cp .env.example .env   # optional; set GEMINI_API_KEY to enable the copilot
+npm run dev            # tsx server.ts — intended to serve on port 3000
+```
 
-* Interactive Analytics Dashboard
-* Fraud Investigation Panel
-* Real-Time Monitoring
-* Data Visualization
-* Compliance Reporting
-* Threat Intelligence
-* Performance Metrics
-* Security Insights
+Other scripts: `npm run build` (Vite build + server bundle),
+`npm start` (`node dist/server.cjs`), `npm run lint` (`tsc --noEmit`).
 
----
+Environment variables (see `.env.example`): `GEMINI_API_KEY` (optional) and
+`APP_URL` (hosting metadata from the original AI Studio template; not read by
+`server.ts`).
 
-## 🔒 Enterprise Security
+## Limitations
 
-* JWT Authentication
-* Role-Based Access Control (RBAC)
-* Secure Authorization
-* Data Encryption
-* Audit Logging
-* Secure REST APIs
-* Compliance Monitoring
-* Cloud-Ready Security
+- Simulated data and rule-based scoring only; no real fraud detection, no
+  trained model, no measured accuracy/precision/recall of any kind.
+- Hardcoded "model metrics" and formula-based "SHAP values" are illustrative
+  placeholders and must not be quoted as results.
+- Frontend source missing — the project is not runnable end-to-end as
+  committed.
+- Single JSON file for state: no concurrency safety, no migrations, not
+  suitable beyond a local demo.
+- No auth, no input validation beyond basic checks, no rate limiting, no
+  tests, no deployment configuration in the repo.
 
----
+## Why this README was rewritten
 
-# 🚀 Technology Stack
-
-### Frontend
-
-* React.js
-* TypeScript
-* Tailwind CSS
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* PostgreSQL
-
-### AI Features
-
-* Machine Learning
-* Explainable AI (XAI)
-* SHAP
-* Behavioral Analytics
-* Gemini AI
-
-### DevOps
-
-* Docker
-* Docker Compose
-
----
-
-# 🎯 Highlights
-
-* 🚨 AI-Powered Fraud Detection
-* 🧠 Intelligent Risk Analysis
-* 🤖 Explainable AI & SHAP Insights
-* 📊 Interactive Analytics Dashboard
-* 🔒 Enterprise Security & RBAC
-* ⚡ Real-Time Fraud Monitoring
-* ☁️ Cloud-Ready Architecture
-* 🚀 Enterprise-Grade Financial Security
-
----
-
-## 🌟 Vision
-
-AI Fraud Detection Platform redefines modern fraud prevention by combining artificial intelligence, behavioral analytics, explainable machine learning, and cloud-native architecture into a secure, scalable, and production-ready financial security ecosystem. Built for fintech companies, banks, e-commerce platforms, and enterprises, it empowers organizations to detect fraud faster, minimize financial losses, strengthen compliance, and make intelligent, data-driven security decisions with confidence.
-
----
-
-## Check out : 
-
-  https://celadon-pithivier-74500c.netlify.app/
+An earlier version of this README described enterprise/ML capabilities
+(SHAP interpretability, PostgreSQL, Docker, JWT/RBAC, production-ready
+real-time prevention) that the code does not contain. This version describes
+only what is actually in the repository.
